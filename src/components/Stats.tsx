@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 const stats = [
   {
-    num: 3,
+    num: 4,
     text: "Años de experiencia",
     suffix: "+",
   },
@@ -19,18 +19,18 @@ const stats = [
     text: "Tecnologías dominadas",
     suffix: "+",
   },
-  {
-    num: 100,
-    text: "Satisfacción del cliente",
-    suffix: "%",
-  },
+  // {
+  //   num: 100,
+  //   text: "Satisfacción del cliente",
+  //   suffix: "%",
+  // },
 ];
 
 const Stats = () => {
   return (
     <section className="pt-4 pb-12 xl:pt-0 xl:pb-0">
       <div className="container mx-auto">
-        <div className="grid grid-cols-2 xl:grid-cols-4 gap-6 max-w-[80vw] mx-auto xl:max-w-none">
+        <div className="grid grid-cols-2 xl:grid-cols-3 gap-6 max-w-[80vw] mx-auto xl:max-w-none">
           {stats.map((item, index) => {
             return (
               <motion.div

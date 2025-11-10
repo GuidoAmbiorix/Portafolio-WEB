@@ -45,7 +45,7 @@ const about = {
     },
     {
       fieldName: "Experiencia",
-      fieldValue: "2+ años",
+      fieldValue: "4+ años",
     },
     {
       fieldName: "Nacionalidad",
