@@ -1,15 +1,28 @@
 "use client";
 
 import CountUp from "react-countup";
+import { motion } from "framer-motion";
 
 const stats = [
   {
     num: 3,
     text: "Años de experiencia",
+    suffix: "+",
+  },
+  {
+    num: 15,
+    text: "Proyectos completados",
+    suffix: "+",
   },
   {
     num: 10,
-    text: "Tecnologias dominadas",
+    text: "Tecnologías dominadas",
+    suffix: "+",
+  },
+  {
+    num: 100,
+    text: "Satisfacción del cliente",
+    suffix: "%",
   },
 ];
 
@@ -17,27 +30,31 @@ const Stats = () => {
   return (
     <section className="pt-4 pb-12 xl:pt-0 xl:pb-0">
       <div className="container mx-auto">
-        <div className="flex flex-wrap gap-6 max-w-[80vw] mx-auto xl:max-w-none">
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-6 max-w-[80vw] mx-auto xl:max-w-none">
           {stats.map((item, index) => {
             return (
-              <div
+              <motion.div
                 key={index}
-                className="flex-1 flex gap-4 items-center justify-center xl:justify-start"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.4 + index * 0.05, duration: 0.3 }}
+                className="glass-card p-6 flex flex-col items-center justify-center gap-2 hover:shadow-glass-hover transition-all duration-200"
               >
-                <CountUp
-                  end={item.num}
-                  duration={5}
-                  delay={2}
-                  className="text-4xl xl:text-6xl font-extrabold"
-                />
-                <p
-                  className={`${
-                    item.text.length < 15 ? "max-w-[100px]" : "max-w-[150px]"
-                  } leading-snug text-white/80`}
-                >
+                <div className="flex items-baseline gap-1">
+                  <CountUp
+                    end={item.num}
+                    duration={2}
+                    delay={0.5}
+                    className="text-3xl xl:text-5xl font-bold bg-gradient-accent bg-clip-text text-transparent"
+                  />
+                  <span className="text-2xl xl:text-4xl font-bold text-accent">
+                    {item.suffix}
+                  </span>
+                </div>
+                <p className="text-sm text-center text-secondary/70 leading-snug">
                   {item.text}
                 </p>
-              </div>
+              </motion.div>
             );
           })}
         </div>

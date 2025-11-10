@@ -11,7 +11,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <input
         type={type}
         className={cn(
-          "flex h-[48px] rounded-md border px-4 border-r-white/10 focus:border-accent font-light bg-primary text-base placeholder:text-white/60 outline-none",
+          "flex h-[48px] rounded-md border px-4 border-white/10 focus:border-accent font-light bg-white/5 text-secondary text-base placeholder:text-white/40 outline-none transition-all duration-200 backdrop-blur-md",
           className
         )}
         ref={ref}

@@ -22,7 +22,7 @@ const links = [
   //   path: "/work",
   // },
   {
-    name: "contacto",
+    name: "Contacto",
     path: "/contact",
   },
 ];
@@ -37,10 +37,17 @@ const Nav = () => {
             href={link.path}
             key={index}
             className={`${
-              link.path === pathname && "text-accent border-b-2 border-accent"
-            } capitalize font-medium hover:text-accent transition-all`}
+              link.path === pathname
+                ? "text-accent font-semibold"
+                : "text-white/80"
+            } capitalize font-medium hover:text-accent transition-all relative group`}
           >
             {link.name}
+            <span
+              className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-accent transition-all duration-300 ${
+                link.path === pathname ? "w-full" : "w-0 group-hover:w-full"
+              }`}
+            />
           </Link>
         );
       })}
