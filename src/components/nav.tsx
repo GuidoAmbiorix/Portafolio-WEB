@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 
 const links = [
   {
@@ -30,24 +31,35 @@ const links = [
 const Nav = () => {
   const pathname = usePathname();
   return (
-    <nav className="flex gap-8">
+    <nav className="flex gap-2">
       {links.map((link, index) => {
+        const isActive = link.path === pathname;
         return (
           <Link
             href={link.path}
             key={index}
-            className={`${
-              link.path === pathname
-                ? "text-accent font-semibold"
-                : "text-white/80"
-            } capitalize font-medium hover:text-accent transition-all relative group`}
+            className="relative group"
           >
-            {link.name}
-            <span
-              className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-accent transition-all duration-300 ${
-                link.path === pathname ? "w-full" : "w-0 group-hover:w-full"
-              }`}
-            />
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className={`
+                px-5 py-2.5 rounded-xl font-medium capitalize
+                transition-all duration-200
+                ${
+                  isActive
+                    ? "glass-card bg-gradient-accent text-white shadow-glow"
+                    : "text-white/70 hover:text-white hover:bg-white/5"
+                }
+              `}
+            >
+              {link.name}
+
+              {/* Animated underline glow */}
+              {!isActive && (
+                <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-accent group-hover:w-3/4 transition-all duration-300 rounded-full" />
+              )}
+            </motion.div>
           </Link>
         );
       })}
