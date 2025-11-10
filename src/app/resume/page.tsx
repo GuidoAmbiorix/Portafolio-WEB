@@ -299,7 +299,7 @@ function Resume() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
-          className="text-center mb-8"
+          className="text-center mb-8 px-4"
         >
           <h2 className="h2 mb-4">
             Mi{" "}
@@ -307,7 +307,7 @@ function Resume() {
               Trayectoria
             </span>
           </h2>
-          <p className="text-white/70 max-w-2xl mx-auto">
+          <p className="text-white/70 max-w-2xl mx-auto text-sm xl:text-base">
             Conoce más sobre mi experiencia profesional, educación y stack
             tecnológico
           </p>
@@ -315,43 +315,43 @@ function Resume() {
 
         <Tabs
           defaultValue="experience"
-          className="flex flex-col xl:flex-row gap-8"
+          className="flex flex-col xl:flex-row gap-4 xl:gap-8 px-4"
         >
-          {/* Tabs List - Vertical Glass Cards */}
+          {/* Tabs List - Responsive Glass Cards */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.1, duration: 0.25 }}
             className="w-full xl:w-[280px]"
           >
-            <TabsList className="flex flex-row xl:flex-col gap-2 p-2 glass-card h-auto">
+            <TabsList className="grid grid-cols-2 xl:flex xl:flex-col gap-2 p-2 glass-card h-auto">
               <TabsTrigger
                 value="experience"
-                className="w-full justify-start gap-3 data-[state=active]:bg-gradient-accent data-[state=active]:text-white data-[state=active]:shadow-glow px-6 py-4 rounded-xl transition-all duration-200"
+                className="w-full justify-center xl:justify-start gap-2 xl:gap-3 data-[state=active]:bg-gradient-accent data-[state=active]:text-white data-[state=active]:shadow-glow px-3 xl:px-6 py-3 xl:py-4 rounded-xl transition-all duration-200"
               >
-                <span className="text-2xl">💼</span>
-                <span className="font-semibold">Experiencia</span>
+                <span className="text-xl xl:text-2xl">💼</span>
+                <span className="font-semibold text-xs xl:text-base">Experiencia</span>
               </TabsTrigger>
               <TabsTrigger
                 value="education"
-                className="w-full justify-start gap-3 data-[state=active]:bg-gradient-accent data-[state=active]:text-white data-[state=active]:shadow-glow px-6 py-4 rounded-xl transition-all duration-200"
+                className="w-full justify-center xl:justify-start gap-2 xl:gap-3 data-[state=active]:bg-gradient-accent data-[state=active]:text-white data-[state=active]:shadow-glow px-3 xl:px-6 py-3 xl:py-4 rounded-xl transition-all duration-200"
               >
-                <span className="text-2xl">🎓</span>
-                <span className="font-semibold">Educación</span>
+                <span className="text-xl xl:text-2xl">🎓</span>
+                <span className="font-semibold text-xs xl:text-base">Educación</span>
               </TabsTrigger>
               <TabsTrigger
                 value="skills"
-                className="w-full justify-start gap-3 data-[state=active]:bg-gradient-accent data-[state=active]:text-white data-[state=active]:shadow-glow px-6 py-4 rounded-xl transition-all duration-200"
+                className="w-full justify-center xl:justify-start gap-2 xl:gap-3 data-[state=active]:bg-gradient-accent data-[state=active]:text-white data-[state=active]:shadow-glow px-3 xl:px-6 py-3 xl:py-4 rounded-xl transition-all duration-200"
               >
-                <span className="text-2xl">⚡</span>
-                <span className="font-semibold">Habilidades</span>
+                <span className="text-xl xl:text-2xl">⚡</span>
+                <span className="font-semibold text-xs xl:text-base">Habilidades</span>
               </TabsTrigger>
               <TabsTrigger
                 value="about"
-                className="w-full justify-start gap-3 data-[state=active]:bg-gradient-accent data-[state=active]:text-white data-[state=active]:shadow-glow px-6 py-4 rounded-xl transition-all duration-200"
+                className="w-full justify-center xl:justify-start gap-2 xl:gap-3 data-[state=active]:bg-gradient-accent data-[state=active]:text-white data-[state=active]:shadow-glow px-3 xl:px-6 py-3 xl:py-4 rounded-xl transition-all duration-200"
               >
-                <span className="text-2xl">👨‍💻</span>
-                <span className="font-semibold">Sobre Mí</span>
+                <span className="text-xl xl:text-2xl">👨‍💻</span>
+                <span className="font-semibold text-xs xl:text-base">Sobre Mí</span>
               </TabsTrigger>
             </TabsList>
           </motion.div>
@@ -372,7 +372,7 @@ function Resume() {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.05, duration: 0.3 }}
-                    className="glass-card p-8 group hover:scale-[1.02] transition-all duration-300 relative overflow-hidden"
+                    className="glass-card p-4 xl:p-8 group hover:scale-[1.02] transition-all duration-300 relative overflow-hidden"
                   >
                     {/* Gradient overlay on hover */}
                     <div className="absolute inset-0 bg-gradient-accent opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
@@ -380,21 +380,21 @@ function Resume() {
                     <div className="relative z-10">
                       <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
                         <div>
-                          <h3 className="text-2xl font-bold text-white mb-2">
+                          <h3 className="text-xl xl:text-2xl font-bold text-white mb-2">
                             {item.position}
                           </h3>
-                          <p className="text-cyan text-lg font-semibold">
+                          <p className="text-cyan text-base xl:text-lg font-semibold">
                             {item.company}
                           </p>
                         </div>
                         <div className="mt-2 md:mt-0">
-                          <span className="inline-block px-4 py-2 rounded-full bg-accent/20 text-accent text-sm font-semibold border border-accent/30">
+                          <span className="inline-block px-3 xl:px-4 py-1.5 xl:py-2 rounded-full bg-accent/20 text-accent text-xs xl:text-sm font-semibold border border-accent/30">
                             {item.duration}
                           </span>
                         </div>
                       </div>
 
-                      <p className="text-white/70 leading-relaxed mb-4">
+                      <p className="text-white/70 leading-relaxed mb-4 text-sm xl:text-base">
                         {item.description}
                       </p>
 
@@ -402,7 +402,7 @@ function Resume() {
                         {item.technologies.map((tech, i) => (
                           <span
                             key={i}
-                            className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-white/80 text-sm"
+                            className="px-2.5 xl:px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-white/80 text-xs xl:text-sm"
                           >
                             {tech}
                           </span>
@@ -428,39 +428,39 @@ function Resume() {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: index * 0.03, duration: 0.25 }}
-                    className="glass-card p-6 group hover:shadow-glass-hover transition-all duration-300 relative"
+                    className="glass-card p-4 xl:p-6 group hover:shadow-glass-hover transition-all duration-300 relative"
                   >
-                    <div className="absolute top-4 right-4">
+                    <div className="absolute top-3 xl:top-4 right-3 xl:right-4">
                       {item.type === "degree" && (
-                        <span className="px-3 py-1 rounded-full bg-cyan/20 text-cyan text-xs font-semibold border border-cyan/30">
+                        <span className="px-2 xl:px-3 py-0.5 xl:py-1 rounded-full bg-cyan/20 text-cyan text-[10px] xl:text-xs font-semibold border border-cyan/30">
                           Título
                         </span>
                       )}
                       {item.type === "diploma" && (
-                        <span className="px-3 py-1 rounded-full bg-accent/20 text-accent text-xs font-semibold border border-accent/30">
+                        <span className="px-2 xl:px-3 py-0.5 xl:py-1 rounded-full bg-accent/20 text-accent text-[10px] xl:text-xs font-semibold border border-accent/30">
                           Diplomado
                         </span>
                       )}
                       {item.type === "certificate" && (
-                        <span className="px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 text-xs font-semibold border border-purple-500/30">
+                        <span className="px-2 xl:px-3 py-0.5 xl:py-1 rounded-full bg-purple-500/20 text-purple-400 text-[10px] xl:text-xs font-semibold border border-purple-500/30">
                           Certificado
                         </span>
                       )}
                     </div>
 
-                    <div className="space-y-4">
+                    <div className="space-y-3 xl:space-y-4">
                       <div>
-                        <span className="text-accent text-sm font-semibold">
+                        <span className="text-accent text-xs xl:text-sm font-semibold">
                           {item.duration}
                         </span>
-                        <h4 className="text-lg font-bold text-white mt-1 pr-20 leading-tight">
+                        <h4 className="text-base xl:text-lg font-bold text-white mt-1 pr-16 xl:pr-20 leading-tight">
                           {item.degree}
                         </h4>
                       </div>
 
                       <div className="flex items-center gap-2 text-white/60">
-                        <span className="w-2 h-2 rounded-full bg-gradient-accent"></span>
-                        <p className="text-sm">{item.institution}</p>
+                        <span className="w-1.5 xl:w-2 h-1.5 xl:h-2 rounded-full bg-gradient-accent"></span>
+                        <p className="text-xs xl:text-sm">{item.institution}</p>
                       </div>
 
                       {/* Certificate Link */}
@@ -497,7 +497,7 @@ function Resume() {
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: index * 0.02, duration: 0.2 }}
                     whileHover={{ y: -8 }}
-                    className="glass-card p-6 flex flex-col items-center gap-4 group cursor-pointer"
+                    className="glass-card p-4 xl:p-6 flex flex-col items-center gap-2 xl:gap-4 group cursor-pointer"
                   >
                     <TooltipProvider>
                       <Tooltip delayDuration={100}>
@@ -510,19 +510,19 @@ function Resume() {
                             transition={{
                               duration: 0.6,
                             }}
-                            className="text-5xl text-accent group-hover:text-cyan transition-colors duration-300 mb-2"
+                            className="text-3xl xl:text-5xl text-accent group-hover:text-cyan transition-colors duration-300 mb-1 xl:mb-2"
                           >
                             {skill.icon}
                           </motion.div>
-                          <p className="text-xs font-semibold text-white capitalize mb-1">
+                          <p className="text-[10px] xl:text-xs font-semibold text-white capitalize mb-0.5 xl:mb-1">
                             {skill.name}
                           </p>
-                          <p className="text-[10px] text-white/40">
+                          <p className="text-[9px] xl:text-[10px] text-white/40">
                             {skill.years} años
                           </p>
                         </TooltipTrigger>
-                        <TooltipContent className="glass-card px-4 py-2 border-accent/30">
-                          <p className="text-sm font-semibold text-white">
+                        <TooltipContent className="glass-card px-3 xl:px-4 py-1.5 xl:py-2 border-accent/30">
+                          <p className="text-xs xl:text-sm font-semibold text-white">
                             {skill.level}
                           </p>
                         </TooltipContent>
@@ -541,29 +541,29 @@ function Resume() {
                 transition={{ duration: 0.2 }}
                 className="space-y-6"
               >
-                <div className="glass-card p-8">
-                  <h3 className="text-2xl font-bold text-white mb-4">
+                <div className="glass-card p-4 xl:p-8">
+                  <h3 className="text-xl xl:text-2xl font-bold text-white mb-3 xl:mb-4">
                     {about.title}
                   </h3>
-                  <p className="text-white/70 leading-relaxed text-justify">
+                  <p className="text-white/70 leading-relaxed text-justify text-sm xl:text-base">
                     {about.description}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 xl:gap-4">
                   {about.info.map((item, index) => (
                     <motion.div
                       key={index}
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.03, duration: 0.25 }}
-                      className="glass-card p-6 flex items-center gap-4"
+                      className="glass-card p-4 xl:p-6 flex items-center gap-3 xl:gap-4"
                     >
                       <div className="flex-1">
-                        <p className="text-accent text-sm font-semibold mb-1">
+                        <p className="text-accent text-xs xl:text-sm font-semibold mb-0.5 xl:mb-1">
                           {item.fieldName}
                         </p>
-                        <p className="text-white font-medium">
+                        <p className="text-white font-medium text-sm xl:text-base">
                           {item.fieldValue}
                         </p>
                       </div>
