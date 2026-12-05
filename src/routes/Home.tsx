@@ -163,10 +163,10 @@ export function Home() {
         <div className="container">
           <p className="label-mono text-turquesa-light">Mapa de la isla</p>
           <h2 className="display-lg mt-3 max-w-3xl">
-            Cinco rincones, <span className="serif-italic text-atardecer">una misma vibra.</span>
+            Cuatro rincones, <span className="serif-italic text-atardecer">una misma vibra.</span>
           </h2>
 
-          <ul className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <ul className="mt-14 grid gap-4 md:grid-cols-3">
             {zones.slice(1).map((z) => (
               <li key={z.path}>
                 <Link

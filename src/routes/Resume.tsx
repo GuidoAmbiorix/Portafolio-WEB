@@ -19,7 +19,7 @@ interface Chapter {
   spine: string;
 }
 
-const [estudio, adr, jce] = experience;
+const [adr, jce] = experience;
 const [unapec, itla] = education;
 
 // Orden cronológico: cada libro del librero, un capítulo.
@@ -28,7 +28,6 @@ const chapters: Chapter[] = [
   { roman: "II", years: itla.duration, title: itla.degree, org: itla.institution, text: "El salto a la web: JavaScript en serio y mis primeras aplicaciones completas.", tags: ["JavaScript", "Web"], spine: "bg-atardecer" },
   { roman: "III", years: jce.duration, title: jce.position, org: jce.company, text: jce.description, tags: jce.technologies, spine: "bg-coral" },
   { roman: "IV", years: adr.duration, title: adr.position, org: adr.company, text: adr.description, tags: adr.technologies, spine: "bg-petroleo" },
-  { roman: "V", years: estudio.duration, title: estudio.position, org: estudio.company, text: estudio.description, tags: estudio.technologies, spine: "bg-[#C9B458]" },
 ];
 
 const PHASES = chapters.length + 1;
@@ -53,7 +52,7 @@ export function Resume() {
                   Mi trayectoria, <span className="serif-italic block text-atardecer">libro por libro.</span>
                 </h1>
                 <p className="mt-6 max-w-md text-lg leading-relaxed text-arena/80">
-                  {profile.yearsExperience} de experiencia en cinco capítulos. Recorre el librero para leerlos.
+                  {profile.yearsExperience} de experiencia en cuatro capítulos. Recorre el librero para leerlos.
                 </p>
               </StageItem>
 

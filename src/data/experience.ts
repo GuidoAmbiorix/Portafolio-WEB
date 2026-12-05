@@ -8,22 +8,6 @@ export interface ExperienceItem {
 
 export const experience: ExperienceItem[] = [
   {
-    company: "Estudio de desarrollo (proyecto propio)",
-    position: "Encargado de Infraestructura & DevOps",
-    duration: "2026 - Presente",
-    description:
-      "Diseño y opero, junto a 3 socios, la infraestructura self-hosted del estudio: integración continua con despliegue automatizado, infraestructura como código con Ansible, control de acceso e identidad centralizado, red privada entre servidores, observabilidad (métricas, logs y alertas) y respaldos verificados. Responsable de mantener en producción las plataformas de los clientes del estudio.",
-    technologies: [
-      "Docker",
-      "Ansible",
-      "CI/CD",
-      "Linux",
-      "Nginx/Traefik",
-      "Monitoreo",
-      "VPN/Redes",
-    ],
-  },
-  {
     company: "Asociacion Dominicana de Rehabilitacion (ADR)",
     position: "Desarrollador Senior Full Stack",
     duration: "2025 - Presente",
