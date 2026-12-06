@@ -73,10 +73,10 @@ export function Services() {
           </div>
           <Link
             to="/contact"
-            className="group flex items-center justify-between gap-6 rounded-full bg-coral px-8 py-5 text-lg font-semibold text-arena shadow-[0_14px_30px_-12px_rgba(231,111,81,0.9)] transition-transform duration-300 ease-rebote hover:-translate-y-1"
+            className="group flex items-center justify-between gap-6 rounded-full bg-coral px-8 py-5 text-lg font-semibold text-arena shadow-[0_14px_30px_-12px_rgba(231,111,81,0.9)] transition-[translate,scale,box-shadow] duration-300 ease-rebote hover:-translate-y-1 hover:shadow-[0_18px_34px_-12px_rgba(231,111,81,0.95)] active:translate-y-0 active:scale-[0.98] active:duration-100"
           >
             Ir al muelle a escribirme
-            <FiArrowUpRight className="text-2xl transition-transform duration-300 group-hover:rotate-45" />
+            <FiArrowUpRight className="text-2xl transition-transform duration-300 ease-rebote group-hover:rotate-45" />
           </Link>
         </div>
       </section>

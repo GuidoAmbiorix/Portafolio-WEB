@@ -1,13 +1,13 @@
 {
   "cabana": {
     "frames": 48,
-    "width": 1280,
-    "height": 720
+    "width": 1920,
+    "height": 1080
   },
   "biblioteca": {
     "frames": 56,
-    "width": 1280,
-    "height": 720
+    "width": 1920,
+    "height": 1080
   },
   "bunker": {
     "frames": 24,
@@ -16,7 +16,7 @@
   },
   "muelle": {
     "frames": 24,
-    "width": 1280,
-    "height": 720
+    "width": 1920,
+    "height": 1080
   }
 }

@@ -3,7 +3,7 @@ Renderiza las secuencias de cada zona (Fase 5) desde blender/isla.blend.
 
 Uso:
   blender --background blender/isla.blend --python blender/render_zonas.py -- --zona all
-  blender --background blender/isla.blend --python blender/render_zonas.py -- --zona cabana --preview
+  blender --background blender/isla.blend --python blender/render_zonas.py -- --zona cabana,muelle --preview
 
 Salida: public/scenes/<zona>/000.webp … y src/data/escenas.json (frames por zona).
 Cada zona es un recorrido de cámara con keyframes (Bezier: arranca y frena
@@ -29,6 +29,8 @@ def args():
     ap = argparse.ArgumentParser()
     ap.add_argument("--zona", default="all")
     ap.add_argument("--samples", type=int, default=48)
+    ap.add_argument("--width", type=int, default=1920)
+    ap.add_argument("--height", type=int, default=1080)
     ap.add_argument("--preview", action="store_true", help="solo primer, medio y último frame en PNG")
     return ap.parse_args(argv)
 
@@ -174,7 +176,7 @@ def main():
     gpu(sc)
     sc.cycles.samples = a.samples
     sc.cycles.use_denoising = True
-    sc.render.resolution_x, sc.render.resolution_y = 1280, 720
+    sc.render.resolution_x, sc.render.resolution_y = a.width, a.height
     sc.render.resolution_percentage = 100
     sc.view_settings.view_transform = "Standard"
     sc.view_settings.look = "Medium Contrast"
@@ -182,7 +184,7 @@ def main():
     manifest_path = os.path.join(ROOT, "src", "data", "escenas.json")
     manifest = json.load(open(manifest_path, encoding="utf-8")) if os.path.exists(manifest_path) else {}
 
-    todo = list(ZONAS) if a.zona == "all" else [a.zona]
+    todo = list(ZONAS) if a.zona == "all" else a.zona.split(",")
     for z in todo:
         cam, n = ZONAS[z]()
         sc.camera = cam
@@ -192,14 +194,14 @@ def main():
         frames = [1, (n + 1) // 2, n] if a.preview else range(1, n + 1)
         sc.render.image_settings.file_format = "PNG" if a.preview else "WEBP"
         if not a.preview:
-            sc.render.image_settings.quality = 78
+            sc.render.image_settings.quality = 82
         for f in frames:
             sc.frame_set(f)
             sc.render.filepath = os.path.join(out, f"{f - 1:03d}.{'png' if a.preview else 'webp'}")
             bpy.ops.render.render(write_still=True)
             print(f"FRAME {z} {f}/{n}", flush=True)
         if not a.preview:
-            manifest[z] = {"frames": n, "width": 1280, "height": 720}
+            manifest[z] = {"frames": n, "width": a.width, "height": a.height}
     if not a.preview:
         with open(manifest_path, "w", encoding="utf-8") as fh:
             json.dump(manifest, fh, indent=2)

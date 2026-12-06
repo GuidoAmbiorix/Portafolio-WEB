@@ -58,6 +58,7 @@ export function FrameSequencePlayer({
       const s = Math.max(w / img.naturalWidth, h / img.naturalHeight); // cover
       const dw = img.naturalWidth * s;
       const dh = img.naturalHeight * s;
+      ctx.imageSmoothingQuality = "high";
       ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
     };
 

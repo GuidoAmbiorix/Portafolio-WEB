@@ -98,15 +98,15 @@ export function Resume() {
                   href={c.certificateUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full flex-col justify-between gap-6 rounded-[1.5rem] bg-arena-dark/60 p-6 ring-1 ring-petroleo/10 transition-all duration-500 ease-rebote hover:-translate-y-1 hover:bg-petroleo hover:text-arena"
+                  className="group flex h-full flex-col justify-between gap-6 rounded-[1.5rem] bg-arena-dark/60 p-6 ring-1 ring-petroleo/10 transition-[translate,scale,background-color,color,box-shadow] duration-500 ease-suave hover:-translate-y-1 hover:bg-petroleo hover:text-arena hover:shadow-[0_24px_50px_-24px_rgba(11,61,58,0.7)] active:scale-[0.985] active:duration-150"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="label-mono text-coral group-hover:text-atardecer">{c.institution}</span>
+                    <span className="label-mono text-coral transition-colors duration-500 group-hover:text-atardecer">{c.institution}</span>
                     <span className="font-mono text-xs opacity-60">{c.duration}</span>
                   </div>
                   <p className="font-display text-lg font-bold leading-snug">{c.degree}</p>
-                  <span className="flex items-center gap-1 text-sm font-semibold text-petroleo group-hover:text-atardecer">
-                    Ver certificado <FiArrowUpRight className="transition-transform duration-300 group-hover:rotate-45" />
+                  <span className="flex items-center gap-1 text-sm font-semibold text-petroleo transition-colors duration-500 group-hover:text-atardecer">
+                    Ver certificado <FiArrowUpRight className="transition-transform duration-300 ease-rebote group-hover:rotate-45" />
                   </span>
                 </a>
               </li>
@@ -125,9 +125,9 @@ export function Resume() {
             {skills.map((s) => (
               <li
                 key={s.name}
-                className="group flex flex-col items-center gap-3 rounded-[1.5rem] bg-petroleo-deep p-6 text-center ring-1 ring-arena/10 transition-all duration-500 ease-rebote hover:-translate-y-1 hover:bg-turquesa"
+                className="group flex flex-col items-center gap-3 rounded-[1.5rem] bg-petroleo-deep p-6 text-center ring-1 ring-arena/10 transition-[translate,background-color] duration-500 ease-suave hover:-translate-y-1 hover:bg-turquesa"
               >
-                <span className="text-4xl text-atardecer transition-transform duration-500 ease-rebote group-hover:scale-110 group-hover:text-arena">
+                <span className="text-4xl text-atardecer transition-[scale,color] duration-500 ease-rebote group-hover:scale-110 group-hover:text-arena">
                   {skillIcons[s.icon]}
                 </span>
                 <span className="font-semibold">{s.name}</span>

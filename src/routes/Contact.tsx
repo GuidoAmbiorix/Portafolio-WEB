@@ -16,8 +16,6 @@ import { contactInfo, contactServiceOptions } from "@/data/contact";
 import { profile } from "@/data/profile";
 import { contactIcons } from "@/lib/icons";
 
-const field = "!bg-arena/90 !border-petroleo/15 text-tinta placeholder:text-tinta/40 focus:!border-coral";
-
 export function Contact() {
   const [service, setService] = useState("");
   const [sent, setSent] = useState(false);
@@ -46,7 +44,7 @@ export function Contact() {
 
       <div className="container relative z-10 flex min-h-svh flex-col justify-center gap-4 pb-16 pt-32">
         <div className="max-w-xl rounded-[2rem] bg-arena/95 p-8 text-tinta shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] backdrop-blur-md md:p-10">
-          <p className="label-mono text-coral">04 · El muelle · música</p>
+          <p className="label-mono text-coral">03 · El muelle · música</p>
           <h1 className="display-lg mt-3 !text-[clamp(2rem,4.5vw,3.6rem)]">
             Pon un disco <span className="serif-italic block text-petroleo">y cuéntame tu idea.</span>
           </h1>
@@ -61,37 +59,37 @@ export function Contact() {
                 </a>
                 . Te respondo pronto.
               </p>
-              <button onClick={() => setSent(false)} className="label-mono text-petroleo underline">
+              <button onClick={() => setSent(false)} className="label-mono text-petroleo underline decoration-petroleo/30 underline-offset-4 transition-colors hover:text-coral hover:decoration-coral">
                 Poner otro disco
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="mt-8 grid gap-4">
               <div className="grid gap-4 md:grid-cols-2">
-                <Input name="nombre" placeholder="Nombre" required className={field} />
-                <Input name="apellido" placeholder="Apellido" required className={field} />
-                <Input name="correo" type="email" placeholder="Correo electrónico" required className={field} />
-                <Input name="telefono" type="tel" placeholder="Teléfono (opcional)" className={field} />
+                <Input name="nombre" placeholder="Nombre" required />
+                <Input name="apellido" placeholder="Apellido" required />
+                <Input name="correo" type="email" placeholder="Correo electrónico" required />
+                <Input name="telefono" type="tel" placeholder="Teléfono (opcional)" />
               </div>
               <Select value={service} onValueChange={setService}>
-                <SelectTrigger className={`${field} border`}>
+                <SelectTrigger aria-label="Servicio">
                   <SelectValue placeholder="¿Qué disco ponemos? (servicio)" />
                 </SelectTrigger>
-                <SelectContent className="!bg-arena">
+                <SelectContent>
                   <SelectGroup>
-                    <SelectLabel className="text-tinta/50">Servicios</SelectLabel>
+                    <SelectLabel>Servicios</SelectLabel>
                     {contactServiceOptions.map((o) => (
-                      <SelectItem key={o.value} value={o.value} className="!text-tinta data-[highlighted]:!bg-petroleo/10">
+                      <SelectItem key={o.value} value={o.value}>
                         {o.label}
                       </SelectItem>
                     ))}
                   </SelectGroup>
                 </SelectContent>
               </Select>
-              <Textarea name="mensaje" required placeholder="Cuéntame sobre tu proyecto…" className={`${field} h-40 resize-none`} />
+              <Textarea name="mensaje" required placeholder="Cuéntame sobre tu proyecto…" className="h-40 resize-none" />
               <button
                 type="submit"
-                className="group mt-2 flex items-center justify-center gap-3 rounded-full bg-coral px-8 py-4 font-semibold text-arena shadow-[0_14px_30px_-12px_rgba(231,111,81,0.9)] transition-transform duration-300 ease-rebote hover:-translate-y-1"
+                className="group mt-2 flex items-center justify-center gap-3 rounded-full bg-coral px-8 py-4 font-semibold text-arena shadow-[0_14px_30px_-12px_rgba(231,111,81,0.9)] transition-[translate,scale,box-shadow] duration-300 ease-rebote hover:-translate-y-1 hover:shadow-[0_18px_34px_-12px_rgba(231,111,81,0.95)] active:translate-y-0 active:scale-[0.98] active:duration-100"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-arena/20 transition-transform duration-500 group-hover:rotate-[360deg]">
                   <FiPlay />

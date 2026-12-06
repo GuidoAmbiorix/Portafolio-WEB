@@ -109,21 +109,21 @@ export function Home() {
               <a
                 href={profile.cvUrl}
                 download="cv.pdf"
-                className="group flex items-center gap-3 rounded-full bg-coral px-7 py-4 font-semibold text-arena shadow-[0_14px_30px_-12px_rgba(231,111,81,0.9)] transition-transform duration-300 ease-rebote hover:-translate-y-1"
+                className="group flex items-center gap-3 rounded-full bg-coral px-7 py-4 font-semibold text-arena shadow-[0_14px_30px_-12px_rgba(231,111,81,0.9)] transition-[translate,scale,box-shadow] duration-300 ease-rebote hover:-translate-y-1 hover:shadow-[0_18px_34px_-12px_rgba(231,111,81,0.95)] active:translate-y-0 active:scale-[0.97] active:duration-100"
               >
                 Descargar CV
-                <FiDownload className="transition-transform duration-300 group-hover:translate-y-0.5" />
+                <FiDownload className="transition-transform duration-300 ease-rebote group-hover:translate-y-0.5" />
               </a>
               <Link
                 to="/services"
-                className="group flex items-center gap-2 rounded-full border-2 border-petroleo px-7 py-3.5 font-semibold text-petroleo transition-colors duration-300 hover:bg-petroleo hover:text-arena"
+                className="group flex items-center gap-2 rounded-full border-2 border-petroleo px-7 py-3.5 font-semibold text-petroleo transition-[background-color,color,scale] duration-300 ease-suave hover:bg-petroleo hover:text-arena active:scale-[0.97] active:duration-100"
               >
                 Explorar la isla
-                <FiArrowUpRight className="transition-transform duration-300 group-hover:rotate-45" />
+                <FiArrowUpRight className="transition-transform duration-300 ease-rebote group-hover:rotate-45" />
               </Link>
               <Social
                 containerStyles="flex gap-2"
-                iconStyles="flex h-12 w-12 items-center justify-center rounded-full bg-arena/70 text-lg text-petroleo transition-all duration-300 ease-rebote hover:-translate-y-1 hover:bg-petroleo hover:text-arena"
+                iconStyles="flex h-12 w-12 items-center justify-center rounded-full bg-arena/70 text-lg text-petroleo transition-[translate,scale,background-color,color] duration-300 ease-rebote hover:-translate-y-1 hover:bg-petroleo hover:text-arena active:translate-y-0 active:scale-[0.97] active:duration-100"
               />
             </div>
           </div>
@@ -171,7 +171,7 @@ export function Home() {
               <li key={z.path}>
                 <Link
                   to={z.path}
-                  className="group flex h-full flex-col justify-between gap-10 rounded-[1.75rem] bg-petroleo-deep p-7 ring-1 ring-arena/10 transition-all duration-500 ease-rebote hover:-translate-y-2 hover:bg-turquesa"
+                  className="group flex h-full flex-col rounded-[1.75rem] bg-petroleo-deep p-7 ring-1 ring-arena/10 transition-[translate,scale,background-color,box-shadow] duration-500 ease-suave hover:-translate-y-1.5 hover:bg-turquesa hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] active:scale-[0.985] active:duration-150"
                 >
                   <div className="flex items-start justify-between">
                     <span className="font-mono text-sm text-atardecer transition-colors group-hover:text-arena">
@@ -181,12 +181,14 @@ export function Home() {
                       {z.hobby}
                     </span>
                   </div>
-                  <div>
+                  <div className="mt-10">
                     <p className="serif-italic text-2xl text-arena/70">{z.zone}</p>
                     <p className="font-display text-3xl font-extrabold">{z.page}</p>
                     <p className="mt-3 text-sm leading-relaxed text-arena/70">{z.blurb}</p>
                   </div>
-                  <FiArrowUpRight className="text-2xl transition-transform duration-500 group-hover:rotate-45" />
+                  <span className="mt-auto pt-10">
+                    <FiArrowUpRight className="text-2xl transition-transform duration-500 ease-suave group-hover:rotate-45" />
+                  </span>
                 </Link>
               </li>
             ))}
