@@ -13,11 +13,11 @@ export const profile = {
   address:
     "Santo Domingo, km 23, Autopista Duarte, Ciudad Satélite, Manzana 68 #4",
   cvUrl: "/cv.pdf",
-  yearsExperience: "6+ años",
+  yearsExperience: "5+ años",
 };
 
 export const stats = [
-  { num: 6, suffix: "+", text: "Años de experiencia" },
+  { num: 5, suffix: "+", text: "Años de experiencia" },
   { num: 15, suffix: "+", text: "Proyectos completados" },
   { num: 10, suffix: "+", text: "Tecnologías dominadas" },
 ];

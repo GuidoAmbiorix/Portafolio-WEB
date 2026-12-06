@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { zones } from "@/data/zones";
 import { cn } from "@/lib/utils";
+import { setScrollLocked } from "@/lib/useSmoothScroll";
 
 export function MobileNav({ className }: { className?: string }) {
   const [open, setOpen] = useState(false);
@@ -13,13 +14,11 @@ export function MobileNav({ className }: { className?: string }) {
   // Con el menú abierto: la página de atrás no se mueve y Escape lo cierra.
   useEffect(() => {
     if (!open) return;
-    const root = document.documentElement;
-    const prev = root.style.overflow;
-    root.style.overflow = "hidden";
+    setScrollLocked(true);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
-      root.style.overflow = prev;
+      setScrollLocked(false);
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);

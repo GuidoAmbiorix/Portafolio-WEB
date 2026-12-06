@@ -4,7 +4,6 @@ import { FiArrowUpRight, FiDownload } from "react-icons/fi";
 import { Social } from "@/components/Social";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { profile, stats } from "@/data/profile";
-import { zones } from "@/data/zones";
 import { useSplitReveal } from "@/lib/useSplitReveal";
 
 // three.js solo se descarga en la Home, y después del primer pintado.
@@ -115,10 +114,10 @@ export function Home() {
                 <FiDownload className="transition-transform duration-300 ease-rebote group-hover:translate-y-0.5" />
               </a>
               <Link
-                to="/services"
+                to="/resume"
                 className="group flex items-center gap-2 rounded-full border-2 border-petroleo px-7 py-3.5 font-semibold text-petroleo transition-[background-color,color,scale] duration-300 ease-suave hover:bg-petroleo hover:text-arena active:scale-[0.97] active:duration-100"
               >
-                Explorar la isla
+                Ver mi trayectoria
                 <FiArrowUpRight className="transition-transform duration-300 ease-rebote group-hover:rotate-45" />
               </Link>
               <Social
@@ -161,38 +160,23 @@ export function Home() {
 
       <section className="bg-petroleo py-24 text-arena">
         <div className="container">
-          <p className="label-mono text-turquesa-light">Mapa de la isla</p>
-          <h2 className="display-lg mt-3 max-w-3xl">
-            Cuatro rincones, <span className="serif-italic text-atardecer">una misma vibra.</span>
-          </h2>
-
-          <ul className="mt-14 grid gap-4 md:grid-cols-3">
-            {zones.slice(1).map((z) => (
-              <li key={z.path}>
-                <Link
-                  to={z.path}
-                  className="group flex h-full flex-col rounded-[1.75rem] bg-petroleo-deep p-7 ring-1 ring-arena/10 transition-[translate,scale,background-color,box-shadow] duration-500 ease-suave hover:-translate-y-1.5 hover:bg-turquesa hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] active:scale-[0.985] active:duration-150"
-                >
-                  <div className="flex items-start justify-between">
-                    <span className="font-mono text-sm text-atardecer transition-colors group-hover:text-arena">
-                      {z.num}
-                    </span>
-                    <span className="rounded-full bg-arena/10 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-arena/80">
-                      {z.hobby}
-                    </span>
-                  </div>
-                  <div className="mt-10">
-                    <p className="serif-italic text-2xl text-arena/70">{z.zone}</p>
-                    <p className="font-display text-3xl font-extrabold">{z.page}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-arena/70">{z.blurb}</p>
-                  </div>
-                  <span className="mt-auto pt-10">
-                    <FiArrowUpRight className="text-2xl transition-transform duration-500 ease-suave group-hover:rotate-45" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <Link
+            to="/resume"
+            className="group grid items-end gap-8 rounded-[2rem] bg-petroleo-deep p-8 ring-1 ring-arena/10 transition-[translate,scale,background-color,box-shadow] duration-500 ease-suave hover:-translate-y-1.5 hover:bg-turquesa hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] active:scale-[0.99] active:duration-150 md:grid-cols-[1fr_auto] md:p-12"
+          >
+            <div>
+              <p className="label-mono text-turquesa-light transition-colors group-hover:text-arena">01 · La biblioteca · leer</p>
+              <h2 className="display-lg mt-3 max-w-3xl">
+                Mi trayectoria, <span className="serif-italic text-atardecer transition-colors group-hover:text-arena">papel por papel.</span>
+              </h2>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-arena/70">
+                Certificados, título y los sistemas que he llevado a producción, unidos por el hilo rojo del tiempo.
+              </p>
+            </div>
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-arena text-3xl text-petroleo transition-transform duration-500 ease-rebote group-hover:rotate-45">
+              <FiArrowUpRight />
+            </span>
+          </Link>
         </div>
       </section>
     </>

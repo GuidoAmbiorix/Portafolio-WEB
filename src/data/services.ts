@@ -41,16 +41,4 @@ export const services: ServiceItem[] = [
       "Aplicaciones móviles multiplataforma con Flutter. Desarrollo nativo para iOS y Android con una sola base de código.",
     features: ["Apps multiplataforma", "UI/UX nativo", "Integración con APIs"],
   },
-  {
-    num: "04",
-    icon: "cloud",
-    title: "DevOps & Infraestructura",
-    description:
-      "Automatización de despliegues, infraestructura como código y monitoreo continuo. Diseño arquitecturas self-hosted con integración continua, contenedores, control de acceso centralizado y observabilidad para que tu producto se mantenga estable en producción.",
-    features: [
-      "CI/CD automatizado",
-      "Infraestructura como código (Ansible)",
-      "Monitoreo y alertas",
-    ],
-  },
 ];

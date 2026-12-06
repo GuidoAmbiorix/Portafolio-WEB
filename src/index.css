@@ -132,6 +132,30 @@ body::after {
   }
 }
 
+/* Mural de logros: cada tarjeta "salta" al aparecer y un destello la cruza. */
+@keyframes desbloqueo {
+  0% {
+    scale: 0.82;
+    filter: brightness(1.9) saturate(0.4);
+  }
+  60% {
+    scale: 1.08;
+  }
+  100% {
+    scale: 1;
+    filter: none;
+  }
+}
+
+@keyframes brillo {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+
 /* Las líneas que parte SplitText necesitan recortar su contenido para el
    efecto de "entrar desde abajo". */
 .split-line {

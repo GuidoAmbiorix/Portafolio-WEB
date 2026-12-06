@@ -22,9 +22,9 @@ const named = <K extends string>(p: Promise<Record<K, React.ComponentType>>, k: 
       throw err;
     });
 const Resume = lazy(() => named(import("@/routes/Resume"), "Resume"));
-const Services = lazy(() => named(import("@/routes/Services"), "Services"));
+// const Services = lazy(() => named(import("@/routes/Services"), "Services"));
 // const Work = lazy(() => named(import("@/routes/Work"), "Work"));
-const Contact = lazy(() => named(import("@/routes/Contact"), "Contact"));
+// const Contact = lazy(() => named(import("@/routes/Contact"), "Contact"));
 
 export function App() {
   return (
@@ -33,9 +33,9 @@ export function App() {
           <Route element={<RootLayout />}>
             <Route index element={<Home />} />
             <Route path="resume" element={<Resume />} />
-            <Route path="services" element={<Services />} />
+            {/* <Route path="services" element={<Services />} /> */}
             {/* <Route path="work" element={<Work />} /> */}
-            <Route path="contact" element={<Contact />} />
+            {/* <Route path="contact" element={<Contact />} /> */}
           </Route>
       </Routes>
     </BrowserRouter>

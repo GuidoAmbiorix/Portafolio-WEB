@@ -18,23 +18,24 @@ export const zones: Zone[] = [
     hobby: "bienvenida",
     blurb: "Donde empieza todo: arena, agua y una buena conexión.",
   },
-  {
-    path: "/services",
-    escena: "Cabana",
-    num: "01",
-    page: "Servicios",
-    zone: "La cabaña",
-    hobby: "programar",
-    blurb: "Dos monitores frente al mar. Aquí se construye.",
-  },
+  // Servicios oculto por ahora: descomentar para volver a mostrarlo.
+  // {
+  //   path: "/services",
+  //   escena: "Cabana",
+  //   num: "01",
+  //   page: "Servicios",
+  //   zone: "La cabaña",
+  //   hobby: "programar",
+  //   blurb: "Dos monitores frente al mar. Aquí se construye.",
+  // },
   {
     path: "/resume",
     escena: "Biblioteca",
-    num: "02",
+    num: "01",
     page: "Trayectoria",
     zone: "La biblioteca",
     hobby: "leer",
-    blurb: "Mi historia contada como un librero: cada etapa, un capítulo.",
+    blurb: "Lo que estudié y lo que construí, clavado en una sola pared.",
   },
   // Proyectos oculto por ahora: descomentar para volver a mostrarlo.
   // {
@@ -46,13 +47,14 @@ export const zones: Zone[] = [
   //   hobby: "jugar",
   //   blurb: "Selecciona tu reino: lo que he llevado a producción.",
   // },
-  {
-    path: "/contact",
-    escena: "Muelle",
-    num: "03",
-    page: "Contacto",
-    zone: "El muelle",
-    hobby: "música",
-    blurb: "Pon un disco y cuéntame tu idea.",
-  },
+  // Contacto oculto por ahora: descomentar para volver a mostrarlo.
+  // {
+  //   path: "/contact",
+  //   escena: "Muelle",
+  //   num: "03",
+  //   page: "Contacto",
+  //   zone: "El muelle",
+  //   hobby: "música",
+  //   blurb: "Pon un disco y cuéntame tu idea.",
+  // },
 ];

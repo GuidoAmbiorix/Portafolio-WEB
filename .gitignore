@@ -25,3 +25,6 @@ dist-ssr
 
 # Blender backups
 *.blend1
+
+# Originales de los certificados (el sitio usa las copias optimizadas de public/assets/logros)
+Certificados/
